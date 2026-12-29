@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Все закладки",
+  "version": "3.2",
+  "description": "Всплывающее окно со всеми закладками + своя новая вкладка",
+  "permissions": ["bookmarks", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "action": {
+    "default_title": "Все закладки",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon-light16.png",
+      "32": "icon-light32.png",
+      "48": "icon-light48.png",
+      "128": "icon-light128.png"
+    }
+  },
+  "icons": {
+    "16": "icon-light16.png",
+    "32": "icon-light32.png",
+    "48": "icon-light48.png",
+    "128": "icon-light128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icon-light*.png",
+        "icon-dark*.png",
+        "chrome-icon-light.png",
+        "chrome-icon-dark.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

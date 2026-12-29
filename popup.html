@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="topbar">
+    <input id="search" type="search" placeholder="Поиск закладок" autocomplete="off" spellcheck="false">
+
+    <button id="toggleFolders" class="icon-btn" title="Показать/скрыть папки" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/>
+      </svg>
+    </button>
+
+    <button id="settingsBtn" class="icon-btn" title="Настройки" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="settingsMenu" class="settings-menu" hidden>
+    <div class="settings-group" data-i18n="theme">Тема</div>
+
+    <label class="setting">
+      <input type="radio" name="iconTheme" value="auto" checked>
+      <span data-i18n="auto">Авто</span>
+    </label>
+    <label class="setting">
+      <input type="radio" name="iconTheme" value="light">
+      <span data-i18n="light">Светлая</span>
+    </label>
+    <label class="setting">
+      <input type="radio" name="iconTheme" value="dark">
+      <span data-i18n="dark">Тёмная</span>
+    </label>
+
+    <div class="settings-divider"></div>
+
+    <div class="settings-group" data-i18n="language">Язык</div>
+
+    <label class="setting">
+      <input type="radio" name="language" value="ru">
+      <span>Русский</span>
+    </label>
+    <label class="setting">
+      <input type="radio" name="language" value="en">
+      <span>English</span>
+    </label>
+  </div>
+
+  <div class="divider"></div>
+  <div id="tree" class="menu"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
