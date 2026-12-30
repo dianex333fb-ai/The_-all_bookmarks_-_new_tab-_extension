@@ -75,21 +75,22 @@ The extension is not published in the Chrome Web Store, so it is installed manua
 
 ## Структура проекта / Project structure
 
-├── manifest.json # Манифест расширения (MV3) / Extension manifest (MV3)
-├── background.js # Service worker: иконка по теме / Theme-based icon
-├── popup.html # Разметка popup / Popup markup
-├── popup.css # Стили popup / Popup styles
-├── popup.js # Логика popup / Popup logic
-├── newtab.html # Разметка новой вкладки / New tab markup
-├── newtab.css # Стили новой вкладки / New tab styles
-├── newtab.js # Логика новой вкладки / New tab logic
-├── early-bg.js # Ранняя установка фона и контраста / Early background & contrast
-├── icon-light.png # Иконки для светлой темы / Light theme icons
-├── icon-dark.png # Иконки для тёмной темы / Dark theme icons
-├── chrome-icon-light.png # Favicon новой вкладки (светлая) / New tab favicon (light)
-└── chrome-icon-dark.png # Favicon новой вкладки (тёмная) / New tab favicon (dark)
-
----
+```
+.
+├── manifest.json          # Манифест расширения (MV3) / Extension manifest (MV3)
+├── background.js          # Service worker: иконка по теме / Theme-based icon
+├── popup.html             # Разметка popup / Popup markup
+├── popup.css              # Стили popup / Popup styles
+├── popup.js               # Логика popup / Popup logic
+├── newtab.html            # Разметка новой вкладки / New tab markup
+├── newtab.css             # Стили новой вкладки / New tab styles
+├── newtab.js              # Логика новой вкладки / New tab logic
+├── early-bg.js            # Ранняя установка фона и контраста / Early background & contrast
+├── icon-light*.png        # Иконки для светлой темы / Light theme icons
+├── icon-dark*.png         # Иконки для тёмной темы / Dark theme icons
+├── chrome-icon-light.png  # Favicon новой вкладки (светлая) / New tab favicon (light)
+└── chrome-icon-dark.png   # Favicon новой вкладки (тёмная) / New tab favicon (dark)
+```
 
 ## Разрешения / Permissions
 
