@@ -6,6 +6,7 @@
   --text-dim: #9aa0a6;
   --border: #3c4043;
   --accent: #8ab4f8;
+  --scrollbar: #474747;
 }
 
 @media (prefers-color-scheme: light) {
@@ -17,6 +18,7 @@
     --text-dim: #5f6368;
     --border: #dadce0;
     --accent: #1a73e8;
+    --scrollbar: #c1c4c8;
   }
 }
 
@@ -28,6 +30,7 @@ html[data-theme="light"] {
   --text-dim: #5f6368;
   --border: #dadce0;
   --accent: #1a73e8;
+  --scrollbar: #c1c4c8;
 }
 
 html[data-theme="dark"] {
@@ -38,6 +41,7 @@ html[data-theme="dark"] {
   --text-dim: #9aa0a6;
   --border: #3c4043;
   --accent: #8ab4f8;
+  --scrollbar: #474747;
 }
 
 * { box-sizing: border-box; }
@@ -140,7 +144,6 @@ body {
 .row:hover { background: var(--bg-hover); }
 .row.dragging { opacity: 0.4; }
 
-/* Пока открыто контекстное меню — не подсвечиваем строки и не показываем pointer */
 body.context-open .row {
   cursor: default;
 }
@@ -148,7 +151,6 @@ body.context-open .row:hover {
   background: transparent;
 }
 
-/* Строка, на которую нажали ПКМ */
 .row.context-target {
   background: var(--bg-hover) !important;
   outline: 2px solid var(--accent);
@@ -220,23 +222,29 @@ body.context-open .row:hover {
 }
 
 body::-webkit-scrollbar { width: 8px; }
-body::-webkit-scrollbar-thumb { background: #5f6368; border-radius: 4px; }
+body::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
 body::-webkit-scrollbar-track { background: transparent; }
 
 .hidden { display: none !important; }
 
 .settings-menu {
-  position: absolute;
+  position: fixed;
   top: 46px;
   right: 10px;
   width: 190px;
+  max-height: calc(100vh - 54px);
+  overflow-y: auto;
   background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 6px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-  z-index: 30;
+  z-index: 40;
 }
+
+.settings-menu::-webkit-scrollbar { width: 6px; }
+.settings-menu::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
+.settings-menu::-webkit-scrollbar-track { background: transparent; }
 
 .settings-group {
   font-size: 11px;

@@ -422,6 +422,40 @@ function updateContextMenuLabel() {
   if (item) item.textContent = t('delete');
 }
 
+function positionContextMenuAtRow(row) {
+  if (!contextMenuEl || contextMenuEl.hidden || !row) return;
+  const menu = contextMenuEl;
+
+  const rowRect = row.getBoundingClientRect();
+  const menuRect = menu.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  // если строка ушла за пределы видимой области — закрываем меню
+  if (rowRect.bottom < 0 || rowRect.top > vh) {
+    hideContextMenu();
+    return;
+  }
+
+  // Всегда стараемся открыть справа от строки;
+  // если не помещается — прижимаем к правому краю окна (всё равно справа)
+  let left = rowRect.right + 4;
+  if (left + menuRect.width > vw - 4) {
+    left = vw - menuRect.width - 4;
+    if (left < 4) left = 4;
+  }
+
+  // По вертикали — на уровне строки; если не помещается снизу — поднимаем
+  let top = rowRect.top;
+  if (top + menuRect.height > vh - 4) {
+    top = vh - menuRect.height - 4;
+  }
+  if (top < 4) top = 4;
+
+  menu.style.left = left + 'px';
+  menu.style.top = top + 'px';
+}
+
 function showContextMenu(x, y, row) {
   const menu = ensureContextMenu();
   updateContextMenuLabel();
@@ -431,11 +465,12 @@ function showContextMenu(x, y, row) {
   document.body.classList.add('context-open');
   setContextTarget(row);
 
-  const rect = menu.getBoundingClientRect();
-  const maxX = window.innerWidth - rect.width - 4;
-  const maxY = window.innerHeight - rect.height - 4;
-  menu.style.left = Math.min(x, maxX) + 'px';
-  menu.style.top = Math.min(y, maxY) + 'px';
+  positionContextMenuAtRow(row);
+}
+
+function onScrollWhileContextOpen() {
+  if (!contextMenuEl || contextMenuEl.hidden) return;
+  if (contextTargetRow) positionContextMenuAtRow(contextTargetRow);
 }
 
 async function deleteBookmarkOrFolder(id) {
@@ -490,6 +525,9 @@ function setupContextMenu() {
 
   window.addEventListener('blur', hideContextMenu);
   window.addEventListener('resize', hideContextMenu);
+
+  window.addEventListener('scroll', onScrollWhileContextOpen, true);
+  document.body.addEventListener('scroll', onScrollWhileContextOpen, true);
 }
 
 async function reloadTree() {
@@ -580,6 +618,35 @@ function sendIconTheme() {
   } catch {}
 }
 
+/* ---------- Позиционирование меню настроек ---------- */
+
+function positionSettingsMenu() {
+  const settingsMenu = document.getElementById('settingsMenu');
+  const settingsBtn = document.getElementById('settingsBtn');
+  if (!settingsMenu || !settingsBtn || settingsMenu.hidden) return;
+
+  const btnRect = settingsBtn.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const gap = 8;
+
+  settingsMenu.style.top = '';
+  settingsMenu.style.bottom = '';
+  settingsMenu.style.maxHeight = '';
+
+  const h = settingsMenu.offsetHeight;
+
+  if (btnRect.bottom + h + gap <= vh) {
+    settingsMenu.style.top = (btnRect.bottom + gap) + 'px';
+    settingsMenu.style.bottom = 'auto';
+    settingsMenu.style.maxHeight = (vh - btnRect.bottom - gap - 4) + 'px';
+  } else {
+    const topPos = Math.max(4, btnRect.top - h - gap);
+    settingsMenu.style.top = topPos + 'px';
+    settingsMenu.style.bottom = 'auto';
+    settingsMenu.style.maxHeight = (btnRect.top - gap - 4) + 'px';
+  }
+}
+
 (async function init() {
   await reloadTree();
   setupDragAndDrop();
@@ -613,6 +680,10 @@ function sendIconTheme() {
       const open = !settingsMenu.hidden;
       settingsMenu.hidden = open;
       settingsBtn.setAttribute('aria-expanded', String(!open));
+
+      if (!open) {
+        positionSettingsMenu();
+      }
     });
 
     document.addEventListener('click', (e) => {
@@ -621,6 +692,8 @@ function sendIconTheme() {
         settingsBtn.setAttribute('aria-expanded', 'false');
       }
     });
+
+    window.addEventListener('resize', positionSettingsMenu);
   }
 
   document.querySelectorAll('input[name="iconTheme"]').forEach(radio => {
